@@ -40,8 +40,6 @@ static constexpr DWORD kPartyMenuReassertDelayMs         = 250;
 static constexpr DWORD kPartyMenuSecondClearSettleMs     = 75;
 static constexpr DWORD kReadyPollMs                    = 50;
 
-static constexpr const char* APP_ID = "454665246536105996";
-
 static std::atomic_bool              g_rpc_ready{false};
 static std::atomic<std::uint64_t>    g_rpc_ready_generation{0};
 static std::atomic<ULONGLONG>        g_rpc_last_ready_ms{0};
@@ -248,7 +246,7 @@ static bool ensure_rpc_initialized(RpcRuntimeState* runtime) {
     g_rpc_ready.store(false);
     g_rpc_ready_generation.store(0);
     g_rpc_last_ready_ms.store(0);
-    Discord_Initialize(APP_ID, &handlers, 1, nullptr);
+    Discord_Initialize(JSB_DISCORD_APP_ID_STR, &handlers, 1, nullptr);
     runtime->initialized    = true;
     runtime->started_at_ms  = GetTickCount64();
     runtime->session_start_timestamp = static_cast<std::int64_t>(std::time(nullptr));

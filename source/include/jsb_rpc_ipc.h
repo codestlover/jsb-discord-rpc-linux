@@ -10,6 +10,12 @@ static const uint32_t JSB_RPC_VERSION = 1u;
 
 static const uint32_t JSB_RPC_FIELD_CHARS = 128u;
 
+/* Discord application ID for Just Shapes & Beats. Single source of truth.
+   Two forms: discord-rpc's Discord_Initialize() takes the string, the
+   Discord Game SDK activity struct takes the int64 -- keep them in sync. */
+static const char    JSB_DISCORD_APP_ID_STR[] = "454665246536105996";
+static const int64_t JSB_DISCORD_APP_ID       = 454665246536105996LL;
+
 enum JsbRpcMessageType : uint32_t {
     JSB_RPC_MSG_HELLO = 1u,
     JSB_RPC_MSG_STATE = 2u,

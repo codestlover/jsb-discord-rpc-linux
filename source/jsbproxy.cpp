@@ -28,7 +28,6 @@
 #undef DiscordVersion
 #include "jsb_inproc_sidecar.h"
 
-static constexpr std::int64_t APP_ID = 454665246536105996LL;
 static constexpr int kInjectAfterTicks = 6;
 static constexpr ULONGLONG kSteamPresenceSettleMs = 80;
 static constexpr ULONGLONG kPlaylistOverviewSettleMs = 1500;
@@ -3409,7 +3408,7 @@ static bool build_activity_from_steam_locked(const SteamPresenceState& st, Disco
     std::memset(out, 0, sizeof(*out));
 
     out->type = DiscordActivityType_Playing;
-    out->application_id = APP_ID;
+    out->application_id = JSB_DISCORD_APP_ID;
 
     const auto& kv = st.kv;
 
