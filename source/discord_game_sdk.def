@@ -1,0 +1,6 @@
+LIBRARY "discord_game_sdk.dll"
+
+EXPORTS
+    DiscordCreate
+    DiscordVersion
+    rust_eh_personality

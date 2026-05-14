@@ -1,0 +1,5 @@
+# Build output (created by `make all`)
+source/build/
+
+# Build-time dependencies fetched by `make deps` (pinned by commit hash)
+source/third_party/

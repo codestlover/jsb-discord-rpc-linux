@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "game": "Just Shapes & Beats",
+  "game_version": "Steam build 20286503",
+  "steam_appid": "531510",
+  "steam_build_id": "20286503",
+  "gameassembly_sha256": "b98452e080bb329eff8ca83f929bd52b1845931931b008ad33b13d03fa759bb8",
+  "global_metadata_sha256": "0b799016da6ea8b4d4468b6c7adfcd8c9e68b1aecfae3bbbad50bfc5dc8d1aad",
+  "update_policy": "This map is locked to the listed Steam build and file hashes. If Just Shapes & Beats updates and these hashes change, use a newer bridge release instead of forcing this map.",
+  "notes": "Caller-site probes are version-locked to the referenced GameAssembly and global-metadata hashes. If the game updates, we will publish an updated bridge/map release for the new build. Managed method-entry hooks are disabled for stability; hero mini icon discovery relies on live IL2CPP snapshot scanning from save/profile roots.",
+  "patches": [
+    {
+      "name": "discord_update_presence_native.wrapper_a",
+      "caller_rva": "0x11c4beb",
+      "callee_rva": "0x11c2d80",
+      "expected_call_hex": "e8 90 e1 ff ff",
+      "hook": "discord_update_presence_native",
+      "action": "capture",
+      "suppress_original": true
+    },
+    {
+      "name": "discord_update_presence_native.wrapper_b",
+      "caller_rva": "0x11c5d1f",
+      "callee_rva": "0x11c2d80",
+      "expected_call_hex": "e8 5c d0 ff ff",
+      "hook": "discord_update_presence_native",
+      "action": "capture",
+      "suppress_original": true
+    },
+    {
+      "name": "jsb_update_presence.caller_537f6f",
+      "caller_rva": "0x537f6f",
+      "callee_rva": "0x3448a0",
+      "expected_call_hex": "e8 2c c9 e0 ff",
+      "hook": "jsb_update_presence",
+      "action": "probe"
+    },
+    {
+      "name": "jsb_update_presence.caller_62563b",
+      "caller_rva": "0x62563b",
+      "callee_rva": "0x3448a0",
+      "expected_call_hex": "e8 60 f2 d1 ff",
+      "hook": "jsb_update_presence",
+      "action": "probe"
+    },
+    {
+      "name": "jsb_update_presence.tailjmp_447e7b",
+      "caller_rva": "0x447e7b",
+      "callee_rva": "0x3448a0",
+      "expected_site_hex": "e9 20 ca ef ff",
+      "hook": "jsb_update_presence",
+      "action": "probe"
+    },
+    {
+      "name": "jsb_update_presence.caller_65e848",
+      "caller_rva": "0x65e848",
+      "callee_rva": "0x3448a0",
+      "expected_call_hex": "e8 53 60 ce ff",
+      "hook": "jsb_update_presence",
+      "action": "probe"
+    }
+  ]
+}
