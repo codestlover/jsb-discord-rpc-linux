@@ -32,7 +32,9 @@
 
 ## Why this bridge exists
 
-This package targets **only the Proton version** of Just Shapes & Beats. The game has no native Linux build, so on Linux it runs through Proton / Wine — and in that environment the game's stock Discord Game SDK cannot reach the host's Discord client correctly: Rich Presence either never appears or behaves incorrectly.
+This package targets **only the Proton version** of Just Shapes & Beats — the game's Windows build run through Proton / Wine on Linux. Just Shapes & Beats *does* have a native Linux build, but this bridge does not target it: the bridge is a Windows `discord_game_sdk.dll` proxy, so it only applies to the Windows build. On the native Linux build this approach isn't possible — and isn't needed either, since running the Windows build through Proton is the practical route for Linux players who want working Discord Rich Presence.
+
+In the Proton / Wine environment, the game's stock Discord Game SDK cannot reach the host's Discord client correctly: Rich Presence either never appears or behaves incorrectly.
 
 The goal of the bridge is to **restore Discord Rich Presence to behave exactly as Windows players see it**, but when the game is launched from Linux through Proton. It is neither needed nor intended for a native Windows launch.
 
